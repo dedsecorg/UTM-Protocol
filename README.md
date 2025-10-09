@@ -126,7 +126,7 @@ npm run build
 
 ## License
 
-MIT License - see LICENSE file for details.
+Apache 2.0 License - see LICENSE file for details.
 
 ## Contributing
 
