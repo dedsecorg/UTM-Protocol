@@ -6,7 +6,6 @@ This repository contains the open source implementation of the UTM Protocol, a d
 
 ## Features
 
-- **Dynamic Port Allocation**: Automatic port assignment using DPCP (Dynamic Port Configuration Protocol)
 - **Local Storage**: File-based storage backend for development and testing
 - **Service Discovery**: Basic service registration and discovery
 - **Health Monitoring**: Built-in health checks and monitoring
