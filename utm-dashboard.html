@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTM Protocol Dashboard - Ov3rIDE-X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-online {
+            background: #27ae60;
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.5);
+        }
+
+        .status-offline {
+            background: #e74c3c;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+        }
+
+        .status-warning {
+            background: #f39c12;
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+
+        .token-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .token-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .token-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .token-id {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .token-meta {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #27ae60, #229954);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .websocket-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+        }
+
+        .websocket-connected {
+            background: #27ae60;
+        }
+
+        .websocket-disconnected {
+            background: #e74c3c;
+        }
+
+        .websocket-connecting {
+            background: #f39c12;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="websocket-status" id="wsStatus">
+        <span class="status-indicator status-offline"></span>
+        Disconnected
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>UTM Protocol Dashboard</h1>
+            <p>Universal Token Management for AI Agent Communication</p>
+            
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+                <button class="nav-btn" onclick="showSection('tokens')">Token Management</button>
+                <button class="nav-btn" onclick="showSection('performance')">Performance</button>
+                <button class="nav-btn" onclick="showSection('settings')">Settings</button>
+                <a href="/" class="nav-btn">← Back to Main</a>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>System Status</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">UTM Protocol</span>
+                        <span class="stat-value">
+                            <span class="status-indicator status-online"></span>
+                            Online
+                        </span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Storage Backend</span>
+                        <span class="stat-value" id="storageBackend">Loading...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">WebSocket</span>
+                        <span class="stat-value" id="wsStatusOverview">Disconnected</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ML AI</span>
+                        <span class="stat-value" id="mlStatus">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Token Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Tokens</span>
+                        <span class="stat-value" id="totalTokens">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Tokens</span>
+                        <span class="stat-value" id="activeTokens">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Expired Tokens</span>
+                        <span class="stat-value" id="expiredTokens">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Transfers Today</span>
+                        <span class="stat-value" id="transfersToday">0</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Performance Metrics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Avg Response Time</span>
+                        <span class="stat-value" id="avgResponseTime">0ms</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Success Rate</span>
+                        <span class="stat-value" id="successRate">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Throughput</span>
+                        <span class="stat-value" id="throughput">0 ops/s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Error Rate</span>
+                        <span class="stat-value" id="errorRate">0%</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Activity</h3>
+                    <div id="recentActivity" class="token-list">
+                        <div class="token-item">
+                            <div class="token-id">Loading recent activity...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Token Management Section -->
+        <div id="tokens" class="section hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Token Operations</h3>
+                    <button class="btn" onclick="refreshTokens()">Refresh Tokens</button>
+                    <button class="btn btn-warning" onclick="cleanupExpired()">Cleanup Expired</button>
+                    <button class="btn btn-success" onclick="showCreateTokenModal()">Create Token</button>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Filter Tokens</label>
+                        <input type="text" id="tokenFilter" placeholder="Filter by ID, owner, or status..." onkeyup="filterTokens()">
+                    </div>
+                </div>
+
+                <div class="card" style="grid-column: 1 / -1;">
+                    <h3>Token List</h3>
+                    <div id="tokenList" class="token-list">
+                        <div class="token-item">
+                            <div class="token-id">Loading tokens...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Section -->
+        <div id="performance" class="section hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Backend Performance</h3>
+                    <div id="backendPerformance">
+                        <div class="stat-item">
+                            <span class="stat-label">Loading performance data...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>ML Recommendations</h3>
+                    <div id="mlRecommendations">
+                        <div class="stat-item">
+                            <span class="stat-label">Loading recommendations...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Anomaly Detection</h3>
+                    <div id="anomalies">
+                        <div class="stat-item">
+                            <span class="stat-label">Loading anomaly data...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="section hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>UTM Configuration</h3>
+                    <div class="form-group">
+                        <label>Storage Backend</label>
+                        <select id="storageBackendSelect">
+                            <option value="cloudflare">Cloudflare (Pro)</option>
+                            <option value="local">Local SQLite</option>
+                            <option value="file">File System</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ML Optimization</label>
+                        <select id="mlEnabledSelect">
+                            <option value="true">Enabled</option>
+                            <option value="false">Disabled</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="saveSettings()">Save Settings</button>
+                </div>
+
+                <div class="card">
+                    <h3>WebSocket Connection</h3>
+                    <div class="form-group">
+                        <label>WebSocket URL</label>
+                        <input type="text" id="wsUrl" value="ws://localhost:8890/utm">
+                    </div>
+                    <button class="btn" onclick="connectWebSocket()">Connect</button>
+                    <button class="btn btn-danger" onclick="disconnectWebSocket()">Disconnect</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Token Modal -->
+    <div id="createTokenModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCreateTokenModal()">&times;</span>
+            <h2>Create UTM Token</h2>
+            <form id="createTokenForm">
+                <div class="form-group">
+                    <label>Code Owner ID</label>
+                    <input type="text" id="codeOwnerId" required>
+                </div>
+                <div class="form-group">
+                    <label>Context Data (JSON)</label>
+                    <textarea id="contextData" rows="4" placeholder='{"key": "value"}'></textarea>
+                </div>
+                <div class="form-group">
+                    <label>TTL (seconds)</label>
+                    <input type="number" id="tokenTTL" value="86400" min="60" max="86400">
+                </div>
+                <div class="form-group">
+                    <label>Metadata (JSON)</label>
+                    <textarea id="tokenMetadata" rows="3" placeholder='{"description": "My token"}'></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Create Token</button>
+                <button type="button" class="btn" onclick="closeCreateTokenModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let ws = null;
+        let currentSection = 'overview';
+        let tokens = [];
+        let performanceData = {};
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOverviewData();
+            connectWebSocket();
+            setInterval(loadOverviewData, 30000); // Refresh every 30 seconds
+        });
+
+        // Section navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            event.target.classList.add('active');
+            
+            currentSection = sectionName;
+            
+            // Load section-specific data
+            switch(sectionName) {
+                case 'tokens':
+                    loadTokens();
+                    break;
+                case 'performance':
+                    loadPerformanceData();
+                    break;
+            }
+        }
+
+        // WebSocket connection
+        function connectWebSocket() {
+            const wsUrl = document.getElementById('wsUrl')?.value || 'ws://localhost:8890/utm';
+            
+            try {
+                ws = new WebSocket(wsUrl);
+                
+                ws.onopen = function() {
+                    updateWebSocketStatus('connected');
+                    console.log('WebSocket connected');
+                };
+                
+                ws.onmessage = function(event) {
+                    const message = JSON.parse(event.data);
+                    handleWebSocketMessage(message);
+                };
+                
+                ws.onclose = function() {
+                    updateWebSocketStatus('disconnected');
+                    console.log('WebSocket disconnected');
+                };
+                
+                ws.onerror = function(error) {
+                    updateWebSocketStatus('disconnected');
+                    console.error('WebSocket error:', error);
+                };
+            } catch (error) {
+                console.error('Failed to connect WebSocket:', error);
+                updateWebSocketStatus('disconnected');
+            }
+        }
+
+        function disconnectWebSocket() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        }
+
+        function updateWebSocketStatus(status) {
+            const statusElement = document.getElementById('wsStatus');
+            const overviewElement = document.getElementById('wsStatusOverview');
+            
+            const statusMap = {
+                'connected': { class: 'websocket-connected', text: 'Connected' },
+                'disconnected': { class: 'websocket-disconnected', text: 'Disconnected' },
+                'connecting': { class: 'websocket-connecting', text: 'Connecting...' }
+            };
+            
+            const statusInfo = statusMap[status] || statusMap['disconnected'];
+            
+            statusElement.className = `websocket-status ${statusInfo.class}`;
+            statusElement.innerHTML = `<span class="status-indicator status-${status}"></span> ${statusInfo.text}`;
+            
+            if (overviewElement) {
+                overviewElement.innerHTML = `<span class="status-indicator status-${status}"></span> ${statusInfo.text}`;
+            }
+        }
+
+        function handleWebSocketMessage(message) {
+            console.log('WebSocket message:', message);
+            
+            switch(message.type) {
+                case 'token_create':
+                case 'token_update':
+                case 'token_delete':
+                case 'token_transfer':
+                    if (currentSection === 'tokens') {
+                        loadTokens();
+                    }
+                    loadOverviewData();
+                    break;
+            }
+        }
+
+        // API calls
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + (localStorage.getItem('utm_token') || 'dev-token')
+                    }
+                };
+                
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(`/api/utm${endpoint}`, options);
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'API call failed');
+                }
+                
+                return result;
+            } catch (error) {
+                console.error('API call failed:', error);
+                showAlert('error', 'API Error: ' + error.message);
+                throw error;
+            }
+        }
+
+        // Load overview data
+        async function loadOverviewData() {
+            try {
+                const [health, tokensResult, performance] = await Promise.all([
+                    apiCall('/health'),
+                    apiCall('/tokens?limit=10'),
+                    apiCall('/performance')
+                ]);
+                
+                // Update system status
+                if (health.storage) {
+                    document.getElementById('storageBackend').textContent = health.storage.backend;
+                }
+                
+                // Update token statistics
+                if (tokensResult.tokens) {
+                    const totalTokens = tokensResult.pagination?.total || 0;
+                    const activeTokens = tokensResult.tokens.filter(t => t.expires_at > Date.now() / 1000).length;
+                    const expiredTokens = totalTokens - activeTokens;
+                    
+                    document.getElementById('totalTokens').textContent = totalTokens;
+                    document.getElementById('activeTokens').textContent = activeTokens;
+                    document.getElementById('expiredTokens').textContent = expiredTokens;
+                }
+                
+                // Update performance metrics
+                if (performance.backend_performance) {
+                    const backends = Object.values(performance.backend_performance);
+                    if (backends.length > 0) {
+                        const avgResponseTime = backends.reduce((sum, b) => sum + b.average_response_time_ms, 0) / backends.length;
+                        const successRate = backends.reduce((sum, b) => sum + b.success_rate, 0) / backends.length;
+                        const throughput = backends.reduce((sum, b) => sum + b.throughput_ops_per_second, 0);
+                        
+                        document.getElementById('avgResponseTime').textContent = Math.round(avgResponseTime) + 'ms';
+                        document.getElementById('successRate').textContent = Math.round(successRate * 100) + '%';
+                        document.getElementById('throughput').textContent = Math.round(throughput) + ' ops/s';
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Failed to load overview data:', error);
+            }
+        }
+
+        // Load tokens
+        async function loadTokens() {
+            try {
+                const result = await apiCall('/tokens?limit=100');
+                tokens = result.tokens || [];
+                displayTokens(tokens);
+            } catch (error) {
+                console.error('Failed to load tokens:', error);
+            }
+        }
+
+        function displayTokens(tokenList) {
+            const container = document.getElementById('tokenList');
+            
+            if (tokenList.length === 0) {
+                container.innerHTML = '<div class="token-item"><div class="token-id">No tokens found</div></div>';
+                return;
+            }
+            
+            container.innerHTML = tokenList.map(token => `
+                <div class="token-item">
+                    <div class="token-id">${token.key}</div>
+                    <div class="token-meta">
+                        Created: ${new Date(token.created_at * 1000).toLocaleString()}
+                        ${token.expires_at ? ` | Expires: ${new Date(token.expires_at * 1000).toLocaleString()}` : ''}
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn" onclick="viewToken('${token.key}')">View</button>
+                        <button class="btn btn-danger" onclick="deleteToken('${token.key}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterTokens() {
+            const filter = document.getElementById('tokenFilter').value.toLowerCase();
+            const filtered = tokens.filter(token => 
+                token.key.toLowerCase().includes(filter)
+            );
+            displayTokens(filtered);
+        }
+
+        // Token operations
+        async function refreshTokens() {
+            showLoading('tokenList', 'Refreshing tokens...');
+            await loadTokens();
+        }
+
+        async function cleanupExpired() {
+            try {
+                await apiCall('/cleanup', 'POST');
+                showAlert('success', 'Expired tokens cleaned up successfully');
+                loadTokens();
+            } catch (error) {
+                console.error('Cleanup failed:', error);
+            }
+        }
+
+        async function deleteToken(tokenId) {
+            if (!confirm('Are you sure you want to delete this token?')) {
+                return;
+            }
+            
+            try {
+                await apiCall(`/tokens/${tokenId}`, 'DELETE');
+                showAlert('success', 'Token deleted successfully');
+                loadTokens();
+            } catch (error) {
+                console.error('Delete failed:', error);
+            }
+        }
+
+        // Create token modal
+        function showCreateTokenModal() {
+            document.getElementById('createTokenModal').style.display = 'block';
+        }
+
+        function closeCreateTokenModal() {
+            document.getElementById('createTokenModal').style.display = 'none';
+            document.getElementById('createTokenForm').reset();
+        }
+
+        document.getElementById('createTokenForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            try {
+                const data = {
+                    code_owner_id: document.getElementById('codeOwnerId').value,
+                    context_data: JSON.parse(document.getElementById('contextData').value || '{}'),
+                    ttl: parseInt(document.getElementById('tokenTTL').value),
+                    metadata: JSON.parse(document.getElementById('tokenMetadata').value || '{}')
+                };
+                
+                await apiCall('/tokens', 'POST', data);
+                showAlert('success', 'Token created successfully');
+                closeCreateTokenModal();
+                loadTokens();
+            } catch (error) {
+                console.error('Create token failed:', error);
+            }
+        });
+
+        // Performance data
+        async function loadPerformanceData() {
+            try {
+                const result = await apiCall('/performance');
+                performanceData = result;
+                displayPerformanceData(result);
+            } catch (error) {
+                console.error('Failed to load performance data:', error);
+            }
+        }
+
+        function displayPerformanceData(data) {
+            // Backend performance
+            const backendContainer = document.getElementById('backendPerformance');
+            if (data.backend_performance) {
+                backendContainer.innerHTML = Object.entries(data.backend_performance).map(([name, perf]) => `
+                    <div class="stat-item">
+                        <span class="stat-label">${name}</span>
+                        <span class="stat-value">${Math.round(perf.average_response_time_ms)}ms</span>
+                    </div>
+                `).join('');
+            }
+            
+            // ML recommendations
+            const mlContainer = document.getElementById('mlRecommendations');
+            if (data.recommendations) {
+                mlContainer.innerHTML = data.recommendations.map(rec => `
+                    <div class="stat-item">
+                        <span class="stat-label">${rec}</span>
+                    </div>
+                `).join('');
+            }
+            
+            // Anomalies
+            const anomaliesContainer = document.getElementById('anomalies');
+            if (data.recent_anomalies) {
+                anomaliesContainer.innerHTML = data.recent_anomalies.map(anomaly => `
+                    <div class="stat-item">
+                        <span class="stat-label">${anomaly.type} (${anomaly.severity})</span>
+                        <span class="stat-value">${anomaly.description}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Utility functions
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            
+            document.body.insertBefore(alertDiv, document.body.firstChild);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        function showLoading(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="token-item"><div class="token-id">${message}</div></div>`;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('createTokenModal');
+            if (event.target === modal) {
+                closeCreateTokenModal();
+            }
+        }
+    </script>
+</body>
+</html>
