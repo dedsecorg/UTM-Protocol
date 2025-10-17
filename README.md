@@ -125,7 +125,7 @@ npm run build
 
 ## License
 
-Apache 2.0 License - see LICENSE file for details.
+This project is dual-licensed under Apache 2.0 for the open-source version. All proprietary extensions, enhancements, and non-public builds remain the sole property of Glenn Mesel and are not covered under this license.
 
 ## Contributing
 
