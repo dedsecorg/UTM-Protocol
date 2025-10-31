@@ -1,0 +1,7 @@
+{
+  "interface": {
+    "schema": "utm://protocol/extensions/pitstop",
+    "version": "1.0.0",
+    "entry_point": "pitstop.control"
+  }
+}
