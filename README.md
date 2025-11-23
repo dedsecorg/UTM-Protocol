@@ -1,8 +1,27 @@
-# UTM Protocol - Open Source Version
+# UTM Protocol - TEMPORARY LICENSE CHANGES
 
 **UTM Protocol** stands for **Universal Token Management** Protocol.
 
-This repository contains the open source implementation of the UTM Protocol, a dynamic port management and service orchestration system.
+Universal Token Management Protocol for distributed service orchestration.
+
+- Service discovery
+- State management
+- Token-based communication
+- Cross-platform support
+
+---
+
+## ⚠️ IMPORTANT: Temporary License Restriction
+
+**Effective immediately, all versions of UTM-Protocol are under restricted use.**
+
+Until official release of v2.0 (TBD), this software is intended for **educational and experimental use only**. 
+
+**Commercial deployment or advanced AI orchestration use cases require explicit written permission** from the maintainer.
+
+**Early Access Partnerships:** Contact glenn@ov3ride-x.com
+
+---
 
 ## Features
 
@@ -13,43 +32,40 @@ This repository contains the open source implementation of the UTM Protocol, a d
 
 ## Installation
 
-### Quick Install
-
-```bash
-# Make the installer executable
+### Quick InstallMake the installer executable
 chmod +x install-utm-oss.sh
 
-# Run the installer
+Run the installer
 ./install-utm-oss.sh
-```
+
+text
 
 ### Manual Installation
 
 1. **Install Dependencies**:
-   ```bash
-   # Node.js dependencies
-   npm install express cors helmet morgan winston
-   
-   # Python dependencies
-   pip3 install flask requests python-dotenv
-   ```
+Node.js dependencies
+npm install express cors helmet morgan winston
+
+Python dependencies
+pip3 install flask requests python-dotenv
+
+text
 
 2. **Configure Environment**:
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
+cp .env.example .env
+
+Edit .env with your configuration
+text
 
 3. **Initialize Storage**:
-   ```bash
-   python3 utm_storage_backends_oss_final.py initialize
-   ```
+python3 utm_storage_backends_oss_final.py initialize
+
+text
 
 ## Usage
 
 ### JavaScript/Node.js
 
-```javascript
 const { UTMStorageManager } = require('./utm_storage_backends_oss.js');
 
 const storage = new UTMStorageManager();
@@ -59,33 +75,34 @@ await storage.initialize();
 
 // Store data
 const result = await storage.storeData({
-    type: 'test',
-    data: { message: 'Hello UTM!' }
+type: 'test',
+data: { message: 'Hello UTM!' }
 });
 
 // Retrieve data
 const data = await storage.retrieveData({ type: 'test' });
-```
+
+text
 
 ### Python
 
-```python
 from utm_storage_backends_oss_final import UTMStorageManager
 
 storage = UTMStorageManager()
 
-# Initialize
+Initialize
 storage.initialize()
 
-# Store data
+Store data
 result = storage.store_data({
-    'type': 'test',
-    'data': {'message': 'Hello UTM!'}
+'type': 'test',
+'data': {'message': 'Hello UTM!'}
 })
 
-# Retrieve data
+Retrieve data
 data = storage.retrieve_data({'type': 'test'})
-```
+
+text
 
 ## Configuration
 
@@ -108,26 +125,36 @@ The system uses environment variables for configuration:
 
 ### Running Tests
 
-```bash
-# Run Python tests
+Run Python tests
 python3 -m pytest tests/
 
-# Run Node.js tests
+Run Node.js tests
 npm test
-```
+
+text
 
 ### Building
 
-```bash
-# Build for production
+Build for production
 npm run build
-```
+
+text
 
 ## License
 
-This project is dual-licensed under Apache 2.0 for the open-source version. All proprietary extensions, enhancements, and non-public builds remain the sole property of Glenn Mesel and are not covered under this license.
+**TEMPORARY EARLY ACCESS RESTRICTION**
+
+Until official release of v2.0 (TBD), this software is intended for educational and experimental use only. Commercial deployment for advanced AI orchestration requires explicit written permission from the maintainer.
+
+**Contact:** glenn@ov3ride-x.com for early access partnership opportunities.
+
+All proprietary extensions, enhancements, and non-public builds remain the sole property of Glenn Mesel and are not covered under any open-source license.
+
+---
 
 ## Contributing
+
+Contributions are welcome for educational and research purposes.
 
 1. Fork the repository
 2. Create a feature branch
@@ -135,9 +162,59 @@ This project is dual-licensed under Apache 2.0 for the open-source version. All 
 4. Add tests
 5. Submit a pull request
 
+**Note:** Commercial use of contributions requires separate agreement.
+
 ## Support
 
 For issues and questions:
 - Create an issue in this repository
 - Check the documentation in `/docs`
 - Review the examples in `/examples`
+
+**For commercial inquiries:** glenn@ov3ride-x.com
+Additional File: LICENSE
+Create a clear, standalone LICENSE file:
+
+text
+UTM-PROTOCOL LICENSE
+
+Copyright (c) 2024-2025 Glenn Mesel. All rights reserved.
+
+TEMPORARY EARLY ACCESS RESTRICTION
+
+Until the official release of v2.0 (date to be determined), use of this 
+software is restricted as follows:
+
+PERMITTED USES:
+- Educational purposes
+- Personal experimentation
+- Non-commercial research
+- Academic study
+- No more than two models using the software at the time per household.
+
+PROHIBITED USES WITHOUT WRITTEN PERMISSION:
+- Commercial deployment
+- Production systems
+- Advanced AI orchestration
+- Revenue-generating applications
+- Integration into commercial products or services
+- 3 models or more at the same time, in the same household, or to the same, or other project. Not interconnect those.
+
+EARLY ACCESS:
+Commercial use may be permitted under early access partnership agreements.
+Contact: glenn@ov3ride-x.com
+
+PROPRIETARY COMPONENTS:
+All proprietary extensions, enhancements, modifications, and non-public 
+builds remain the sole and exclusive property of Glenn Mesel.
+
+NO WARRANTY:
+This software is provided "as is" without warranty of any kind, express 
+or implied.
+
+FUTURE LICENSING:
+This temporary restriction will be reviewed and updated upon release of v2.0.
+Future licensing terms may differ.
+
+For the complete terms and conditions, or to request commercial licensing,
+contact: glenn@ov3ride-x.com
