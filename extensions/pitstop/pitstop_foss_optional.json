@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "mode": "compatibility",
+  "fallback": "standard_recovery",
+  "anchor": "utm.v1.control",
+  "compatibility": {
+    "ovx_link": true,
+    "utm_pro_version": ">=1.0.0"
+  }
+}

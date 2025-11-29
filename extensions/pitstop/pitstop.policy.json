@@ -1,0 +1,8 @@
+{
+  "policy": {
+    "security": "verified",
+    "grace_period_ms": 250,
+    "backward_compatibility": true,
+    "fallback": "standard_recovery"
+  }
+}
